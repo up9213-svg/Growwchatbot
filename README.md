@@ -13,14 +13,16 @@ A facts-only FAQ assistant for **HDFC Mutual Fund** schemes, grounded in five pu
 | 0 | Setup & skeleton (API + UI shell) | ✅ Complete |
 | 1 | Loading — snapshot the five pages | ✅ Complete |
 | 2 | Chunking — sections, tables, atomic facts | ✅ Complete |
-| 3 | Embedding — MiniLM + ChromaDB | ✅ Complete |
+| 3 | Embedding — MiniLM ONNX + bundled vectors | ✅ Complete |
 | 4 | Retrieval — scheme-aware hybrid search | ✅ Complete |
 | 5 | Generation & guardrails | ✅ Complete |
 | 6 | Chat UI | ✅ Complete |
 | 7 | Evaluation & demo polish | ✅ Complete |
+| 8 | Vercel deployment (single Python function) | ✅ Complete |
 
 All phases are complete. One command builds the UI and serves it together with
-`POST /api/chat` — see [Demo](#demo) below.
+`POST /api/chat` — see [Demo](#demo) below. The same app also deploys to Vercel
+as a single FastAPI function — see [DEPLOY.md](DEPLOY.md).
 
 ## Scope
 
@@ -39,8 +41,8 @@ One AMC, four schemes, five frozen pages:
 ## Stack
 
 - **Backend:** Python 3.12, FastAPI, Pydantic v2
-- **Embeddings:** `all-MiniLM-L6-v2` (sentence-transformers)
-- **Vector DB:** ChromaDB (persistent local)
+- **Embeddings:** bundled `all-MiniLM-L6-v2` ONNX model (no PyTorch at runtime)
+- **Vector index:** 46 committed vectors, in-memory cosine search (no ChromaDB at runtime)
 - **LLM:** Groq — `qwen/qwen3.8-27b` (configurable)
 - **Frontend:** React 18, Vite, TypeScript, Tailwind CSS
 
@@ -54,28 +56,32 @@ GrowwChatbot/
 │  │  ├─ config.py          # settings + frozen corpus
 │  │  ├─ schemas.py         # API models
 │  │  ├─ api/               # chat, health, schemes
-│  │  ├─ rag/               # loading → chunking → embedding → retrieval
+│  │  ├─ rag/               # loading → chunking → ONNX embedding → retrieval
 │  │  ├─ guardrails/        # PII, advice, performance, validators
 │  │  └─ generation/        # prompts, templates, Groq client
+│  │     ├─ assets/minilm-onnx/  # bundled ONNX model + tokenizer
 │  ├─ tests/
 │  └─ pytest.ini
+├─ main.py                    # Vercel FastAPI entrypoint
+├─ vercel.json                # FastAPI preset + frontend build
 ├─ frontend/
 │  └─ src/
 │     ├─ App.tsx
 │     ├─ components/        # Header, EmptyState, MessageBubble, CitationCard, Composer
 │     └─ lib/               # typed API client, date formatting, types
-├─ data/                    # raw snapshots, processed JSONL, Chroma
+├─ data/                    # raw snapshots, chunks, committed vectors.npz
 ├─ scripts/                 # fetch, build index, inspect, eval, demo
 ├─ eval/                    # golden Q&A, guardrail sets, report.md
 ├─ PRD.md
 ├─ architecture.md
 ├─ Implementation.md
+├─ DEPLOY.md
 └─ requirements.txt
 ```
 
 ## Prerequisites
 
-- Python 3.11+ (3.12 recommended)
+- Python 3.12
 - Node.js 20+ and npm
 - A Groq API key — optional. Without it, atomic facts are still answered by the extractive path; only free-form synthesis needs the LLM.
 
@@ -88,8 +94,8 @@ cd C:\Users\hp\GrowwChatbot
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-# exact resolved versions used in this build:
-# pip install -r requirements.lock.txt
+# only for ingestion / test tooling:
+# pip install -r requirements-dev.txt
 
 # 2. Environment file
 Copy-Item .env.example .env
@@ -114,17 +120,17 @@ the API on port 8000:
 
 Open http://localhost:8000. Use `--skip-build` to reuse an existing
 `frontend/dist`, or `--port 8080` to change the port. The same snapshot and
-Chroma index checked into `data/` are used — no network calls at demo time.
+ONNX vector index checked into `data/` are used — no network calls at demo time.
 
 ## Ingestion (rebuild only)
 
 The frozen snapshots, chunks, and index are already committed. To rebuild them
-from the five allowlisted pages:
+from the five allowlisted pages (requires `requirements-dev.txt`):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\fetch_corpus.py
 .\.venv\Scripts\python.exe scripts\build_chunks.py
-.\.venv\Scripts\python.exe scripts\build_index.py --rebuild
+.\.venv\Scripts\python.exe scripts\build_index.py
 ```
 
 ## Run (development)
@@ -180,8 +186,8 @@ All settings live in `.env` (see `.env.example`). Key values:
 |---|---|---|
 | `GROQ_API_KEY` | — | Server-side key; never expose to the browser |
 | `GROQ_MODEL` | `qwen/qwen3.8-27b` | Verify the exact model ID in the Groq console |
-| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | 384-d sentence embeddings |
-| `CHROMA_DIR` | `./data/chroma` | Persistent vector store |
+| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | 384-d ONNX sentence embeddings |
+| `INDEX_NAME` | `hdfc_mf_faq` | Label shown by `/api/health` |
 | `TOP_K` | `6` | Context chunks per answer |
 | `SCORE_THRESHOLD` | `0.25` | Below this, return not-found |
 | `EDUCATIONAL_URL` | SEBI Investor Education | Refusal link |
@@ -207,17 +213,18 @@ All settings live in `.env` (see `.env.example`). Key values:
 - Groq synthesis was verified live with `qwen/qwen3.8-27b` on section-level
   questions (for example, investment objectives). Atomic facts still use the
   faster extractive path and never call the LLM.
-- The first request in a fresh process loads MiniLM (~90 MB) and can take a few
-  seconds; subsequent warm requests are well under a second. Live Groq calls
+- The first request in a fresh process loads the bundled ONNX MiniLM (~90 MB) and
+  can take a few seconds; warm requests are well under a second. Live Groq calls
   typically add ~0.4–1.8 s.
 
 ## Docs
 
-- `PRD.md` — requirements, UX, acceptance criteria
-- `architecture.md` — RAG stages, schemas, API, prompts, ADRs
+- `PRD.md` — requirements, UX, acceptance criteria (see the deployment addendum at the end)
+- `architecture.md` — RAG stages, schemas, API, prompts, ADRs (see the serverless addendum at the end)
 - `Implementation.md` — phase-by-phase build plan and results
 - `eval/README.md`, `eval/report.md` — evaluation sets and latest results
 - `scripts/README.md` — every utility script and its purpose
+- `DEPLOY.md` — Vercel deployment steps and environment variables
 
 ## License / Attribution
 

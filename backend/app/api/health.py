@@ -47,7 +47,7 @@ def health() -> HealthResponse:
 
     return HealthResponse(
         status="ok",
-        collection=settings.chroma_collection,
+        collection=settings.index_name,
         chunk_count=int(manifest.get("chunk_count", 0)),
         last_ingested=manifest.get("built_at") or _latest_fetch_date(),
         model=settings.groq_model,

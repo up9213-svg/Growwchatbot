@@ -6,7 +6,7 @@ Run from the repo root with `.\\.venv\\Scripts\\python.exe <script>.py`.
 - `build_chunks.py` — Phase 2: parse snapshots and write `data/processed/chunks.jsonl` (`--show N` prints sample chunks).
 - `inspect_chunks.py` — Phase 2: filter chunks (`--page`, `--type`, `--section`, `--grep`, `--full`).
 - `inspect_corpus.py`, `inspect_dom.py`, `inspect_text.py` — development helpers for checking source coverage and DOM structure.
-- `build_index.py` — Phase 3: embed chunks into ChromaDB, write `index_manifest.json`, run a smoke query (`--rebuild`, `--smoke-query`, `--no-smoke`).
+- `build_index.py` — Phase 3: embed chunks with bundled ONNX MiniLM, write committed `vectors.npz` and `index_manifest.json`, run a smoke query (`--force`, `--smoke-query`, `--no-smoke`).
 - `smoke_index.py` — Phase 3: run representative queries against the built index.
 - `query.py` — Phase 4: debug retrieval for one question (`--top-k`, `--context`).
 - `eval_retrieval.py` — Phase 4: measure hit@3 on `eval/golden_qa.jsonl`.

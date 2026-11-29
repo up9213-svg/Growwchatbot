@@ -1,0 +1,22 @@
+# Development-only extras. Install after requirements.txt:
+#   pip install -r requirements-dev.txt
+#
+# Vercel installs requirements.txt only. These packages are needed for the
+# one-time snapshot/chunk build and the local test suite.
+
+-r requirements.txt
+
+# Snapshot + chunk build
+httpx>=0.27,<1.0
+beautifulsoup4>=4.12,<5.0
+lxml>=5.3,<6.0
+tiktoken>=0.8,<1.0
+
+# Local vector-store tooling / reference embedder
+chromadb>=0.5,<2.0
+sentence-transformers>=3.3,<6.0
+
+# Tests
+pytest>=8.3,<10.0
+pytest-asyncio>=0.24,<2.0
+respx>=0.22,<1.0

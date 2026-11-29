@@ -435,3 +435,12 @@ No computed or compared returns. Link the official factsheet. Expense ratio, exi
 | RAG | Retrieval-Augmented Generation |
 | Chunk | A retrievable unit of source text with metadata |
 | Citation | The single source link shown with an answer |
+
+---
+
+## Deployment addendum (29 Nov 2026)
+
+The original assumptions above list a local Chroma path. The production build
+now bundles ONNX MiniLM and committed vectors so the whole app deploys as one
+Vercel FastAPI function. Retrieval, guardrails, citation policy, and evaluation
+targets remain exactly as specified in this PRD. See `DEPLOY.md` for setup.

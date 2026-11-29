@@ -17,8 +17,9 @@ frontend/dist/
 frontend/.vite/
 
 # Data artifacts
-# Raw snapshots and processed JSONL are versioned for a reproducible demo.
-# The vector store is rebuilt from chunks and is not committed.
+# Raw snapshots, processed JSONL, and the bundled ONNX vector index are
+# versioned for a reproducible local demo and Vercel deployment.
+# The legacy Chroma directory is never used at request time.
 data/chroma/
 backend/data/
 

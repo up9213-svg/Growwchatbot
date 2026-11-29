@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from app.rag.indexer import Indexer, corpus_hash, flatten_metadata, read_manifes
 
 
 class FakeEmbedder:
-    """Deterministic, dependency-free stand-in for SentenceTransformer."""
+    """Deterministic, dependency-free stand-in for the ONNX model."""
 
     model_name = "fake-model"
     dimension = EXPECTED_DIMENSION
@@ -21,7 +22,7 @@ class FakeEmbedder:
         norm = math.sqrt(sum(value * value for value in values)) or 1.0
         return [value / norm for value in values]
 
-    def encode(self, texts, *, batch_size=64, show_progress_bar=False):
+    def encode(self, texts, *, batch_size=32, show_progress_bar=False):
         return [self._vector(text) for text in texts]
 
     def encode_one(self, text: str) -> list[float]:
@@ -69,10 +70,16 @@ def sample_chunks() -> list[dict]:
 
 def make_indexer(tmp_path: Path) -> Indexer:
     return Indexer(
-        chroma_dir=tmp_path / "chroma",
-        collection_name="test_collection",
-        embedder=FakeEmbedder(),
+        FakeEmbedder(),
+        vectors_path=tmp_path / "vectors.npz",
+        chunks_path=tmp_path / "chunks.jsonl",
         manifest_path=tmp_path / "manifest.json",
+    )
+
+
+def write_chunks(indexer: Indexer, chunks: list[dict]) -> None:
+    indexer.chunks_path.write_text(
+        "".join(json.dumps(chunk) + "\n" for chunk in chunks), encoding="utf-8"
     )
 
 
@@ -85,35 +92,40 @@ def test_flatten_metadata_uses_primitives_only() -> None:
     assert all(isinstance(value, (str, int, float, bool)) for value in metadata.values())
 
 
-def test_upsert_is_idempotent_and_metadata_roundtrips(tmp_path: Path) -> None:
+def test_write_vectors_is_idempotent_and_metadata_roundtrips(tmp_path: Path) -> None:
     indexer = make_indexer(tmp_path)
     chunks = sample_chunks()
+    write_chunks(indexer, chunks)
 
-    assert indexer.upsert(chunks) == 2
-    assert indexer.upsert(chunks) == 2
+    assert indexer.write_vectors(chunks) == 2
+    assert indexer.write_vectors(chunks) == 2
     assert indexer.count() == 2
 
-    stored = indexer.get_collection().get(
-        ids=["hdfc-elss::exit_load::001"],
-        include=["documents", "metadatas"],
-    )
-    assert stored["documents"][0] == chunks[0]["text"]
-    assert stored["metadatas"][0]["source_url"] == chunks[0]["source_url"]
+    hits = indexer.query("HDFC ELSS Exit load: Nil", top_k=2)
+    assert {hit["id"] for hit in hits} == {chunk["chunk_id"] for chunk in chunks}
+    assert hits[0]["metadata"]["source_url"] == chunks[0]["source_url"]
+    assert -0.001 <= hits[0]["distance"] <= 2.001
 
 
-def test_rebuild_clears_collection(tmp_path: Path) -> None:
+def test_query_honors_scheme_filter(tmp_path: Path) -> None:
     indexer = make_indexer(tmp_path)
-    indexer.upsert(sample_chunks())
-    assert indexer.count() == 2
+    chunks = sample_chunks()
+    write_chunks(indexer, chunks)
+    indexer.write_vectors(chunks)
 
-    indexer.rebuild()
-    assert indexer.count() == 0
+    hits = indexer.query("lock-in", top_k=2, where={"scheme_id": {"$eq": "hdfc-elss"}})
+    assert len(hits) == 2
+    assert all(hit["metadata"]["scheme_id"] == "hdfc-elss" for hit in hits)
+
+    empty = indexer.query("lock-in", where={"scheme_id": {"$eq": "hdfc-mid-cap"}})
+    assert empty == []
 
 
 def test_manifest_roundtrip_and_staleness(tmp_path: Path) -> None:
     indexer = make_indexer(tmp_path)
     chunks = sample_chunks()
-    indexer.upsert(chunks)
+    write_chunks(indexer, chunks)
+    indexer.write_vectors(chunks)
 
     path = indexer.write_manifest(chunks)
     manifest = read_manifest(path)
@@ -121,6 +133,7 @@ def test_manifest_roundtrip_and_staleness(tmp_path: Path) -> None:
     assert path.exists()
     assert manifest["chunk_count"] == 2
     assert manifest["embedding_model"] == "fake-model"
+    assert manifest["embedding_runtime"] == "onnx"
     assert manifest["dimension"] == EXPECTED_DIMENSION
     assert manifest["corpus_hash"] == corpus_hash(chunks)
     assert not indexer.is_stale(chunks)
@@ -128,17 +141,6 @@ def test_manifest_roundtrip_and_staleness(tmp_path: Path) -> None:
     changed = [dict(chunk) for chunk in chunks]
     changed[0]["content_hash"] = "sha256:changed"
     assert indexer.is_stale(changed)
-
-
-def test_query_returns_relevant_chunk(tmp_path: Path) -> None:
-    indexer = make_indexer(tmp_path)
-    indexer.upsert(sample_chunks())
-
-    hits = indexer.query("HDFC ELSS Lock-in: 3 years", top_k=2)
-
-    assert len(hits) == 2
-    assert all(hit["metadata"]["scheme_id"] == "hdfc-elss" for hit in hits)
-    assert all(-0.001 <= hit["distance"] <= 2.001 for hit in hits)
 
 
 def test_corpus_hash_is_order_independent() -> None:

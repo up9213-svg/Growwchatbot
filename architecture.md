@@ -687,3 +687,21 @@ GrowwChatbot/
 - Admin UI for corpus refresh and chunk inspection.
 - Automated regression evaluation in CI.
 - Hindi/regional language support.
+
+---
+
+## Serverless addendum (29 Nov 2026)
+
+The phase text above records the original local ChromaDB design. The deployed
+runtime now uses the same retrieval contract with smaller serverless-safe parts:
+
+- `rag/embedder.py` runs bundled `all-MiniLM-L6-v2` ONNX with `onnxruntime` and
+  `tokenizers`; no PyTorch is installed at runtime.
+- `rag/indexer.py` loads 46 committed vectors from `data/processed/vectors.npz`
+  and scores cosine similarity in memory; no ChromaDB server or writable disk
+  is needed.
+- `main.py` at the repository root exposes the FastAPI `app` for Vercel.
+- `vercel.json` builds `frontend/dist` and includes the model, vectors, and
+  backend files in the single Python function.
+
+All guardrails, citation rules, API schemas, and evaluation targets are unchanged.

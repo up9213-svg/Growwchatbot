@@ -803,3 +803,20 @@ A single experienced developer can compress this to ~4 days by overlapping UI sc
 - [ ] Eval report meets targets.
 - [ ] 5-minute demo script passes end to end.
 - [ ] README reproduces the setup from scratch.
+
+---
+
+## Phase 8 — Vercel deployment (29 Nov 2026)
+
+The original phase notes above describe the local Chroma build. Phase 8 moved
+the whole app to one Vercel FastAPI function:
+
+- Replaced runtime `sentence-transformers` + ChromaDB with bundled ONNX MiniLM
+  and a committed NPZ vector index (`data/processed/vectors.npz`).
+- Split runtime (`requirements.txt`) from build/test tooling
+  (`requirements-dev.txt`) to stay under the Python bundle limit.
+- Added `main.py`, `vercel.json`, `.python-version`, and `DEPLOY.md`.
+- Verified: 115 backend tests, 35/35 retrieval hit@3, 100% evaluation targets,
+  and same-origin `/`, `/api/health`, `/api/chat` in one process.
+
+Deployment steps are in `DEPLOY.md`.

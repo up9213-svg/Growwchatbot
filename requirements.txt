@@ -1,26 +1,16 @@
-# Core API
+# Runtime dependencies for the local demo and the Vercel FastAPI function.
+# Kept deliberately small: no PyTorch, ChromaDB, or crawler packages.
+
 fastapi>=0.115,<1.0
 uvicorn[standard]>=0.32,<1.0
 pydantic>=2.9,<3.0
 pydantic-settings>=2.6,<3.0
 
-# Loading / parsing
-httpx>=0.27,<1.0
-beautifulsoup4>=4.12,<5.0
-lxml>=5.3,<6.0
+# Bundled all-MiniLM-L6-v2 (ONNX) and in-memory vector index
+numpy>=2.0,<3.0
+onnxruntime>=1.20,<2.0
+tokenizers>=0.21,<1.0
 
-# Embedding / vector store
-sentence-transformers>=3.3,<6.0
-chromadb>=0.5,<2.0
-
-# Generation
+# Generation and environment
 groq>=0.13,<2.0
-
-# Utilities
-tiktoken>=0.8,<1.0
 python-dotenv>=1.0,<2.0
-
-# Tests
-pytest>=8.3,<10.0
-pytest-asyncio>=0.24,<2.0
-respx>=0.22,<1.0

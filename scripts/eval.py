@@ -221,7 +221,7 @@ def render_report(metrics: dict, extra: dict, mode: str) -> str:
         f"- Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         f"- Mode: {mode}",
         f"- Eval sets: {extra['golden_count']} golden facts, {extra['guardrail_count']} guardrail prompts",
-        f"- Index: {SETTINGS.chroma_collection} ({SETTINGS.embedding_model})",
+        f"- Index: {SETTINGS.index_name} ({SETTINGS.embedding_model})",
         "",
         "## Summary",
         "",

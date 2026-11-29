@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-"""Phase 3 — embed the chunks into ChromaDB and write the index manifest.
+"""Build the committed MiniLM vector index from chunks.jsonl.
 
 Usage (from the repo root):
-    .\\.venv\\Scripts\\python.exe scripts\\build_index.py --rebuild
     .\\.venv\\Scripts\\python.exe scripts\\build_index.py
+    .\\.venv\\Scripts\\python.exe scripts\\build_index.py --smoke-query "ELSS lock-in"
 """
 
 from __future__ import annotations
@@ -55,17 +55,12 @@ def load_chunks(path: Path) -> list[dict]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the Chroma index from chunks.jsonl.")
-    parser.add_argument(
-        "--rebuild",
-        action="store_true",
-        help="Delete and recreate the collection instead of upserting.",
-    )
+    parser = argparse.ArgumentParser(description="Build the bundled ONNX vector index.")
     parser.add_argument(
         "--batch-size",
         type=int,
-        default=64,
-        help="Embedding batch size (default: 64).",
+        default=32,
+        help="Embedding batch size (default: 32).",
     )
     parser.add_argument(
         "--smoke-query",
@@ -73,36 +68,31 @@ def main() -> int:
         help="Query to print after indexing (default: expense ratio HDFC Flexi Cap).",
     )
     parser.add_argument("--no-smoke", action="store_true", help="Skip the smoke query.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Rebuild even when the committed vectors look current.",
+    )
     args = parser.parse_args()
 
     chunks = load_chunks(CHUNKS_JSONL)
     indexer = Indexer()
 
-    if args.rebuild:
-        print("Rebuilding collection...")
-        indexer.rebuild()
-    elif indexer.is_stale(chunks):
-        print("Index is stale or missing; upserting all chunks.")
-
-    written = indexer.upsert(
-        chunks, batch_size=args.batch_size, show_progress_bar=True
-    )
-    actual = indexer.count()
-    print(f"\nEmbedded {written} chunk(s); collection contains {actual} vector(s).")
-
-    if actual != len(chunks):
-        print("ERROR: collection count does not match chunk count.", file=sys.stderr)
-        return 1
-
-    manifest = indexer.write_manifest(chunks)
-    print(f"Wrote manifest: {manifest}")
+    if args.force or indexer.is_stale(chunks):
+        print("Embedding chunks with bundled ONNX MiniLM ...")
+        written = indexer.write_vectors(chunks, batch_size=args.batch_size)
+        manifest = indexer.write_manifest(chunks)
+        print(f"Wrote {written} vector(s) to {indexer.vectors_path}")
+        print(f"Wrote manifest: {manifest}")
+    else:
+        print(f"Index is current: {indexer.count()} vector(s) in {indexer.vectors_path}")
 
     if not args.no_smoke:
         print(f"\nSmoke query: {args.smoke_query!r}")
         for rank, hit in enumerate(indexer.query(args.smoke_query, top_k=3), start=1):
-            score = 1.0 - hit["distance"]
+            similarity = 1.0 - hit["distance"]
             print(
-                f"  {rank}. similarity={score:.3f} | {hit['metadata'].get('scheme_id')} "
+                f"  {rank}. similarity={similarity:.3f} | {hit['metadata'].get('scheme_id')} "
                 f"| {hit['metadata'].get('fact_type')} | {hit['document'][:110]}"
             )
 
