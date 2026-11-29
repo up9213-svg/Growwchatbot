@@ -1,1 +1,1 @@
-"""Shared utilities."""
+"""Small shared helpers."""

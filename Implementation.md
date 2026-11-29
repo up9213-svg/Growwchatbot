@@ -481,6 +481,17 @@ pytest tests/test_guardrails.py tests/test_api.py -q
 
 **Commit:** `feat(generation): grounded answers, guardrails, and citations`
 
+### Phase 5 result (completed 29 Nov 2026)
+
+- `backend/app/api/chat.py`: stateless `POST /api/chat` in the required order — length check (Pydantic) → PII → advice → performance → retrieval → clarify / not-found short-circuits → generation → output validation.
+- Guardrails: `guardrails/pii.py` (PAN, Aadhaar, phone, email, OTP, context-aware account number; category only, never the value), `guardrails/intent.py` (phrase-based advice/refusal with the factual “if I sell within X” exception), `guardrails/validators.py` (citation allowlist by kind, ≤3 sentences, ≤600 chars, no advice/performance/PII echo, grounded `used_chunk_ids`).
+- Generation: extractive first for atomic facts (no LLM), Groq `chat.completions.create` with `temperature=0.1`, `top_p=0.9`, `max_tokens=350`, JSON mode, one repair retry, then extractive/not-found fallback. Context is marked as untrusted data in the prompt.
+- Templates own refusal / PII / performance / clarify / not-found copy; the URL lives in the single `citation` card (not duplicated in the answer body).
+- `backend/app/utils/logging.py`: structured JSON logs with `request_id`, `kind`, `scheme`, `fact_type`, `top_score`, `latency_ms`, `llm_used`, `validation_failures`, `pii_category`. Message text is never logged.
+- **110 backend tests pass** (`pytest -q`), including mocked-LLM tests for all six response kinds and log-redaction checks.
+- Fixed a real validation bug: benchmark names such as “NIFTY 500 Total Return Index” were flagged as performance claims; benchmark names are now stripped before performance checks.
+- `GROQ_API_KEY` is still empty, so live generation was not exercised; the extractive path covers the factual corpus end-to-end and mocked tests cover the generative path. Set the key and rerun `scripts/smoke_chat.py` for live verification.
+
 ---
 
 ## 8. Phase 6 — Chat UI

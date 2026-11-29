@@ -145,6 +145,7 @@ class RetrievalHit:
     fact_type: str
     chunk_type: str
     text: str
+    value: str | None
     source_url: str
     page_title: str
     fetched_at: str
@@ -326,6 +327,7 @@ class Retriever:
                     fact_type=metadata.get("fact_type", ""),
                     chunk_type=metadata.get("chunk_type", ""),
                     text=raw["document"],
+                    value=metadata.get("value"),
                     source_url=metadata.get("source_url", ""),
                     page_title=metadata.get("page_title", ""),
                     fetched_at=metadata.get("fetched_at", ""),

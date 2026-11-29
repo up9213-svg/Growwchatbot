@@ -10,4 +10,5 @@ Run from the repo root with `.\\.venv\\Scripts\\python.exe <script>.py`.
 - `smoke_index.py` — Phase 3: run representative queries against the built index.
 - `query.py` — Phase 4: debug retrieval for one question (`--top-k`, `--context`).
 - `eval_retrieval.py` — Phase 4: measure hit@3 on `eval/golden_qa.jsonl`.
+- `smoke_chat.py` — Phase 5: end-to-end `POST /api/chat` checks across facts and every guardrail kind.
 - `eval.py` — Phase 7.

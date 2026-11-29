@@ -15,11 +15,12 @@ A facts-only FAQ assistant for **HDFC Mutual Fund** schemes, grounded in five pu
 | 2 | Chunking — sections, tables, atomic facts | ✅ Complete |
 | 3 | Embedding — MiniLM + ChromaDB | ✅ Complete |
 | 4 | Retrieval — scheme-aware hybrid search | ✅ Complete |
-| 5 | Generation & guardrails | ⬜ Next |
-| 6 | Chat UI | ⬜ |
+| 5 | Generation & guardrails | ✅ Complete |
+| 6 | Chat UI | ⬜ Next |
 | 7 | Evaluation & demo polish | ⬜ |
 
-The UI shell is live; the chat endpoint is intentionally not wired until Phase 5.
+`POST /api/chat` is live and facts-only. The UI shell still shows the Phase 0
+scaffold reply until Phase 6 wires it to the endpoint.
 
 ## Scope
 

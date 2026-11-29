@@ -1,1 +1,1 @@
-"""Answer generation and templates."""
+"""Grounded generation: prompts, extractive answers, and Groq calls."""
