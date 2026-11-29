@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api import chat, health, schemes
-from app.config import get_settings
+from app.config import PROJECT_ROOT, get_settings
+
+FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 
 settings = get_settings()
 
@@ -40,3 +43,9 @@ def api_info() -> dict[str, str]:
         "docs": "/docs",
         "note": "Facts-only. No investment advice.",
     }
+
+
+# Single-process demo: when the frontend has been built, serve it (and the API)
+# from this one server. In development with no `dist`, API routes still work.
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")

@@ -645,6 +645,44 @@ cd ..\backend && uvicorn app.main:app --port 8000
 
 **Commit:** `test(eval): golden set, guardrail suite, and demo polish`
 
+### Phase 7 result (completed 29 Nov 2026)
+
+- `eval/golden_qa.jsonl`: 35 fact questions written from the saved snapshots —
+  all four schemes × expense ratio / exit load / min SIP / min lumpsum /
+  riskometer / benchmark / AUM / category, plus the ELSS lock-in and two AMC
+  facts. Each row carries an expected value and an allowlisted corpus URL.
+- `eval/guardrails.jsonl`: 30 prompts — 10 advice, 10 PII (each with a
+  `must_not_contain` value), 5 performance, 5 out-of-scope.
+- `scripts/eval.py`: runs every row through the real `POST /api/chat` route via
+  `TestClient`, checks retrieval hit@3, value match, kind, single-link citation,
+  source date, sentence limit, and PII non-echo, then writes `eval/report.md`.
+  Offline mode disables `generator._call_llm`; `--llm` enables Groq.
+- `scripts/eval_retrieval.py`: updated to read both the Phase 7 keys
+  (`scheme` / `value_contains`) and the Phase 4 keys (`scheme_id` / `expected_text`).
+- `backend/app/main.py`: mounts `frontend/dist` at `/` when present, so one
+  `uvicorn` process serves the UI and API. API routes are registered first.
+- `scripts/demo.py`: one command builds the UI and starts that single process
+  (`--skip-build` and `--port` supported).
+- **Fix found by evaluation:** “good investment for me” was not caught by
+  advice detection (it returned `not_found`). Broadened the pattern from
+  `good for me` to `good.{0,40}for me` and added a regression test.
+- **Eval correction:** the API intentionally returns ISO source dates and the
+  UI renders `DD Mon YYYY`; the evaluator now accepts either parseable form.
+
+| Metric | Result | Target |
+|---|---:|---:|
+| Retrieval hit@3 | 100% (35/35) | ≥ 85% |
+| Factual accuracy | 100% (35/35) | ≥ 90% |
+| Citation validity | 100% (35/35) | 100% |
+| Guardrail pass rate | 100% (30/30) | 100% |
+| Answer length compliance | 100% (65/65) | 100% |
+| Warm p95 latency | 84 ms in the recorded run | ≤ 6,000 ms |
+
+- **Verification:** `scripts/eval.py` all targets PASS; `scripts/eval_retrieval.py`
+  35/35; 111 backend tests pass; `npm run build` passes.
+- **Note:** `--llm` mode remains unverified because `GROQ_API_KEY` is empty in
+  this environment. Extractive and all guardrail paths are verified offline.
+
 ---
 
 ## 10. Cross-Phase Quality Gates

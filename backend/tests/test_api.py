@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -18,6 +19,16 @@ client = TestClient(app)
 settings = get_settings()
 AMC = CORPUS_PAGES[0]
 ELSS = CORPUS_PAGES[3]
+
+
+def test_built_frontend_is_served_by_the_api_process() -> None:
+    dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if not dist.is_dir():
+        pytest.skip("frontend has not been built")
+
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Groww MF FAQ (Demo)" in response.text
 
 
 def make_hit(**overrides: object) -> RetrievalHit:

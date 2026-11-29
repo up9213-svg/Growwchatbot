@@ -17,10 +17,10 @@ A facts-only FAQ assistant for **HDFC Mutual Fund** schemes, grounded in five pu
 | 4 | Retrieval — scheme-aware hybrid search | ✅ Complete |
 | 5 | Generation & guardrails | ✅ Complete |
 | 6 | Chat UI | ✅ Complete |
-| 7 | Evaluation & demo polish | ⬜ Next |
+| 7 | Evaluation & demo polish | ✅ Complete |
 
-`POST /api/chat` is live and the React UI is wired to it. Start both servers
-with the commands in [Run](#run) below.
+All phases are complete. One command builds the UI and serves it together with
+`POST /api/chat` — see [Demo](#demo) below.
 
 ## Scope
 
@@ -53,7 +53,7 @@ GrowwChatbot/
 │  │  ├─ main.py            # FastAPI app
 │  │  ├─ config.py          # settings + frozen corpus
 │  │  ├─ schemas.py         # API models
-│  │  ├─ api/               # health, schemes
+│  │  ├─ api/               # chat, health, schemes
 │  │  ├─ rag/               # loading → chunking → embedding → retrieval
 │  │  ├─ guardrails/        # PII, advice, performance, validators
 │  │  └─ generation/        # prompts, templates, Groq client
@@ -62,10 +62,11 @@ GrowwChatbot/
 ├─ frontend/
 │  └─ src/
 │     ├─ App.tsx
-│     └─ components/        # Header, EmptyState, MessageBubble, Composer
+│     ├─ components/        # Header, EmptyState, MessageBubble, CitationCard, Composer
+│     └─ lib/               # typed API client, date formatting, types
 ├─ data/                    # raw snapshots, processed JSONL, Chroma
-├─ scripts/                 # fetch, build index, inspect, eval
-├─ eval/                    # golden Q&A and guardrail sets
+├─ scripts/                 # fetch, build index, inspect, eval, demo
+├─ eval/                    # golden Q&A, guardrail sets, report.md
 ├─ PRD.md
 ├─ architecture.md
 ├─ Implementation.md
@@ -76,7 +77,7 @@ GrowwChatbot/
 
 - Python 3.11+ (3.12 recommended)
 - Node.js 20+ and npm
-- A Groq API key (needed from Phase 5)
+- A Groq API key — optional. Without it, atomic facts are still answered by the extractive path; only free-form synthesis needs the LLM.
 
 ## Setup (Windows PowerShell)
 
@@ -92,7 +93,7 @@ pip install -r requirements.txt
 
 # 2. Environment file
 Copy-Item .env.example .env
-# then edit .env and set GROQ_API_KEY (Phase 5 onward)
+# then optionally set GROQ_API_KEY for generative answers
 
 # 3. Frontend
 cd frontend
@@ -102,7 +103,31 @@ cd ..
 
 If PowerShell blocks `npm.ps1`, use `npm.cmd` instead.
 
-## Run
+## Demo
+
+From the repo root, one command builds the frontend and serves both the UI and
+the API on port 8000:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\demo.py
+```
+
+Open http://localhost:8000. Use `--skip-build` to reuse an existing
+`frontend/dist`, or `--port 8080` to change the port. The same snapshot and
+Chroma index checked into `data/` are used — no network calls at demo time.
+
+## Ingestion (rebuild only)
+
+The frozen snapshots, chunks, and index are already committed. To rebuild them
+from the five allowlisted pages:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\fetch_corpus.py
+.\.venv\Scripts\python.exe scripts\build_chunks.py
+.\.venv\Scripts\python.exe scripts\build_index.py --rebuild
+```
+
+## Run (development)
 
 **Backend** (port 8000):
 
@@ -127,13 +152,25 @@ Open http://localhost:5173.
 - http://localhost:8000/api/schemes
 - http://localhost:8000/docs
 
-## Tests
+## Tests & evaluation
 
 ```powershell
+# Unit / integration tests (from backend/)
 cd backend
 ..\.venv\Scripts\Activate.ps1
 pytest
+cd ..
+
+# Full pipeline evaluation (from the repo root)
+.\.venv\Scripts\python.exe scripts\eval.py            # offline, reproducible
+.\.venv\Scripts\python.exe scripts\eval.py --llm      # real Groq generation
 ```
+
+`scripts/eval.py` checks 35 golden facts and 30 guardrail prompts through the
+real `POST /api/chat` route, reporting hit@3, factual accuracy, citation
+validity, guardrail pass rate, answer length, and warm p95 latency. It writes
+`eval/report.md`. Retrieve-only checks are available via
+`scripts/eval_retrieval.py`.
 
 ## Configuration
 
@@ -159,11 +196,26 @@ All settings live in `.env` (see `.env.example`). Key values:
 - **≤ 3 sentences** per factual answer, plus “Last updated from sources”.
 - **Stateless.** No accounts, no chat persistence.
 
+## Limitations
+
+- The corpus is frozen to five public Groww pages; **no crawling** and no live
+  price/NAV data. Retrieved facts reflect the snapshot date shown in each answer.
+- Answers are retrieval-based, not a general mutual-fund search engine.
+  Scheme-specific facts without a named scheme return a clarifying question.
+- Performance questions are never answered numerically; the HDFC AMC factsheet
+  link is provided instead. That page is outside the retrieval corpus.
+- Groq synthesis is untested here because `GROQ_API_KEY` was not configured
+  during this build. The extractive path and all guardrails are verified offline.
+- The first request in a fresh process loads MiniLM (~90 MB) and can take a few
+  seconds; subsequent warm requests are well under a second.
+
 ## Docs
 
 - `PRD.md` — requirements, UX, acceptance criteria
 - `architecture.md` — RAG stages, schemas, API, prompts, ADRs
-- `Implementation.md` — phase-by-phase build plan
+- `Implementation.md` — phase-by-phase build plan and results
+- `eval/README.md`, `eval/report.md` — evaluation sets and latest results
+- `scripts/README.md` — every utility script and its purpose
 
 ## License / Attribution
 

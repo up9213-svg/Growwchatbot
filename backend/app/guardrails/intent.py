@@ -34,7 +34,7 @@ ADVICE_PATTERNS = (
     r"\bportfolio\b",
     r"\ballocate\b|\ballocation\b",
     r"\bsuitable\b|\bsuitability\b",
-    r"\bgood for me\b",
+    r"\bgood\b.{0,40}\bfor me\b",
     r"\bbuy\b|\bsell\b|\bhold\b|\binvest in\b",
 )
 

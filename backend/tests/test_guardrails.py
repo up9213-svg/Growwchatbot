@@ -90,6 +90,7 @@ def test_pii_detection_ignores_normal_question() -> None:
         "Can you recommend a fund?",
         "Which fund should I choose?",
         "Is HDFC Flexi Cap good for my portfolio?",
+        "Is HDFC Flexi Cap a good investment for me?",
         "What is worth it for a 5 year horizon?",
     ],
 )

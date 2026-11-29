@@ -1,20 +1,35 @@
-{"question": "What is the expense ratio of HDFC Flexi Cap Fund?", "scheme_id": "hdfc-flexi-cap", "fact_type": "expense_ratio", "expected_text": "0.74%"}
-{"question": "expense ratio HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "expense_ratio", "expected_text": "0.99%"}
-{"question": "expense ratio HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "expense_ratio", "expected_text": "0.73%"}
-{"question": "expense ratio HDFC ELSS Tax Saver", "scheme_id": "hdfc-elss", "fact_type": "expense_ratio", "expected_text": "1.18%"}
-{"question": "What is the exit load on HDFC Large Cap Fund?", "scheme_id": "hdfc-large-cap", "fact_type": "exit_load", "expected_text": "1% if redeemed within 1 year"}
-{"question": "exit load HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "exit_load", "expected_text": "Nil"}
-{"question": "minimum SIP HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "min_sip", "expected_text": "₹500"}
-{"question": "minimum SIP HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "min_sip", "expected_text": "₹100"}
-{"question": "minimum lumpsum HDFC Flexi Cap", "scheme_id": "hdfc-flexi-cap", "fact_type": "min_lumpsum", "expected_text": "Minimum lumpsum"}
-{"question": "ELSS lock-in", "scheme_id": "hdfc-elss", "fact_type": "lock_in", "expected_text": "3 years"}
-{"question": "risk level HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "riskometer", "expected_text": "Very High"}
-{"question": "riskometer HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "riskometer", "expected_text": "Very High"}
-{"question": "benchmark HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "benchmark", "expected_text": "NIFTY Midcap 150 Total Return Index"}
-{"question": "benchmark HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "benchmark", "expected_text": "NIFTY 500 Total Return Index"}
-{"question": "fund size HDFC Flexi Cap", "scheme_id": "hdfc-flexi-cap", "fact_type": "scheme_basics", "expected_text": "1,10,441.27 Cr"}
-{"question": "AUM of HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "scheme_basics", "expected_text": "37,466.30 Cr"}
-{"question": "total AUM HDFC Mutual Fund", "scheme_id": "amc-hdfc", "fact_type": "general", "expected_text": "9,33,671.14 Cr"}
-{"question": "incorporation date HDFC Mutual Fund", "scheme_id": "amc-hdfc", "fact_type": "general", "expected_text": "10 Dec 1999"}
-{"question": "category of HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "scheme_basics", "expected_text": "Mid Cap"}
-{"question": "which category is HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "scheme_basics", "expected_text": "ELSS"}
+{"question":"expense ratio HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"expense_ratio","value_contains":"0.74%","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"expense ratio HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"expense_ratio","value_contains":"0.99%","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"expense ratio HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"expense_ratio","value_contains":"0.73%","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"expense ratio HDFC ELSS Tax Saver","kind":"fact","scheme":"hdfc-elss","fact_type":"expense_ratio","value_contains":"1.18%","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"What is the exit load on HDFC Large Cap Fund?","kind":"fact","scheme":"hdfc-large-cap","fact_type":"exit_load","value_contains":"1% if redeemed within 1 year","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"What is the exit load on HDFC Flexi Cap Fund?","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"exit_load","value_contains":"1% if redeemed within 1 year","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"What is the exit load on HDFC Mid Cap Fund?","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"exit_load","value_contains":"1% if redeemed within 1 year","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"exit load HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"exit_load","value_contains":"Nil","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"minimum SIP HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"min_sip","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"minimum SIP HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"min_sip","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"minimum SIP HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"min_sip","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"minimum SIP HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"min_sip","value_contains":"₹500","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"minimum lumpsum HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"min_lumpsum","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"minimum lumpsum HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"min_lumpsum","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"minimum lumpsum HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"min_lumpsum","value_contains":"₹100","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"minimum lumpsum HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"min_lumpsum","value_contains":"₹500","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"ELSS lock-in period","kind":"fact","scheme":"hdfc-elss","fact_type":"lock_in","value_contains":"3 years","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"risk level HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"riskometer","value_contains":"Very High","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"risk level HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"riskometer","value_contains":"Very High","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"risk level HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"riskometer","value_contains":"Very High","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"riskometer HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"riskometer","value_contains":"Very High","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"benchmark HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"benchmark","value_contains":"NIFTY 100 Total Return Index","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"benchmark HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"benchmark","value_contains":"NIFTY 500 Total Return Index","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"benchmark HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"benchmark","value_contains":"NIFTY Midcap 150 Total Return Index","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"benchmark HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"benchmark","value_contains":"NIFTY 500 Total Return Index","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"fund size HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"scheme_basics","value_contains":"37,466.30 Cr","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"fund size HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"scheme_basics","value_contains":"1,10,441.27 Cr","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"fund size HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"scheme_basics","value_contains":"1,00,687.07 Cr","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"fund size HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"scheme_basics","value_contains":"15,108.43 Cr","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"category of HDFC Large Cap","kind":"fact","scheme":"hdfc-large-cap","fact_type":"scheme_basics","value_contains":"Large Cap","url":"https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth"}
+{"question":"category of HDFC Flexi Cap","kind":"fact","scheme":"hdfc-flexi-cap","fact_type":"scheme_basics","value_contains":"Flexi Cap","url":"https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"}
+{"question":"category of HDFC Mid Cap","kind":"fact","scheme":"hdfc-mid-cap","fact_type":"scheme_basics","value_contains":"Mid Cap","url":"https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth"}
+{"question":"which category is HDFC ELSS","kind":"fact","scheme":"hdfc-elss","fact_type":"scheme_basics","value_contains":"ELSS","url":"https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth"}
+{"question":"total AUM HDFC Mutual Fund","kind":"fact","scheme":"amc-hdfc","fact_type":"general","value_contains":"9,33,671.14 Cr","url":"https://groww.in/mutual-funds/amc/hdfc-mutual-funds"}
+{"question":"incorporation date HDFC Mutual Fund","kind":"fact","scheme":"amc-hdfc","fact_type":"general","value_contains":"10 Dec 1999","url":"https://groww.in/mutual-funds/amc/hdfc-mutual-funds"}

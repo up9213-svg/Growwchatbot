@@ -30,8 +30,9 @@ def main() -> int:
 
     for row in rows:
         result = retriever.retrieve(row["question"])
-        expected_scheme = row["scheme_id"]
-        expected_text = row["expected_text"].lower()
+        # Phase 7 renamed these keys; accept the Phase 4 names as well.
+        expected_scheme = row.get("scheme", row.get("scheme_id"))
+        expected_text = row.get("value_contains", row.get("expected_text", "")).lower()
         found = any(
             hit.scheme_id == expected_scheme and expected_text in hit.text.lower()
             for hit in result.hits[:3]
