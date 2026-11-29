@@ -8,9 +8,10 @@ const EXAMPLES = [
 
 type Props = {
   onPick: (question: string) => void;
+  disabled: boolean;
 };
 
-export function EmptyState({ onPick }: Props) {
+export function EmptyState({ onPick, disabled }: Props) {
   return (
     <div className="flex min-h-full flex-col items-center justify-center py-10 text-center">
       <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-medium text-emerald-700">
@@ -31,8 +32,9 @@ export function EmptyState({ onPick }: Props) {
           <button
             key={question}
             type="button"
+            disabled={disabled}
             onClick={() => onPick(question)}
-            className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 shadow-soft transition hover:border-emerald-300 hover:bg-emerald-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-groww-green/40"
+            className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 shadow-soft transition hover:border-emerald-300 hover:bg-emerald-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-groww-green/40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span>{question}</span>
             <ArrowUpRight

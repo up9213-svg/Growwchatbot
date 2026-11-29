@@ -16,11 +16,11 @@ A facts-only FAQ assistant for **HDFC Mutual Fund** schemes, grounded in five pu
 | 3 | Embedding — MiniLM + ChromaDB | ✅ Complete |
 | 4 | Retrieval — scheme-aware hybrid search | ✅ Complete |
 | 5 | Generation & guardrails | ✅ Complete |
-| 6 | Chat UI | ⬜ Next |
-| 7 | Evaluation & demo polish | ⬜ |
+| 6 | Chat UI | ✅ Complete |
+| 7 | Evaluation & demo polish | ⬜ Next |
 
-`POST /api/chat` is live and facts-only. The UI shell still shows the Phase 0
-scaffold reply until Phase 6 wires it to the endpoint.
+`POST /api/chat` is live and the React UI is wired to it. Start both servers
+with the commands in [Run](#run) below.
 
 ## Scope
 

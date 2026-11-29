@@ -561,6 +561,19 @@ npm run dev
 
 **Commit:** `feat(ui): polished facts-only chat experience`
 
+### Phase 6 result (completed 29 Nov 2026)
+
+- `frontend/src/lib/api.ts` + `lib/types.ts`: typed `postChat(message, signal)` and `getHealth()`, with friendly errors and no stored key/history/PII.
+- `lib/format.ts`: renders `DD Mon YYYY` in UTC so the ingestion date never shifts by a day.
+- `CitationCard.tsx`: one external link per answer with `target="_blank"` and `rel="noopener noreferrer"`.
+- `MessageBubble.tsx`: user/assistant alignment, kind badge (Fact / Not found / Clarify / Can't help with that), answer text, citation, `Last updated from sources: DD Mon YYYY`, typing dots, and a neutral error state with retry.
+- `Composer.tsx`: Enter sends, Shift+Enter newline, disabled while in flight, 1,000-char counter, labelled textarea and visible focus rings.
+- `EmptyState.tsx`: welcome line, subline, three example chips that send immediately, and the persistent **“Facts-only. No investment advice.”** note. Chips and the header carry the demo/facts-only badges; footer carries the attribution line.
+- `App.tsx`: real request flow with idempotent double-send guard, auto-scroll that stops when the user scrolls up, and error retry that replaces the failed turn.
+- `styles.css`: typing-dot animation with a `prefers-reduced-motion` fallback.
+- **Verification:** `npm run build` passes (`tsc --noEmit` + Vite); browser smoke confirmed the empty state, chip send, typed answer with citation/date, refusal with SEBI link, zero console errors, and `/api/health` showing 46 chunks through the Vite proxy.
+- Note: the in-app browser reached Vite via `http://[::1]:5173` because Vite binds IPv6 on this Windows host; `http://localhost:5173` works from the shell.
+
 ---
 
 ## 9. Phase 7 — Evaluation, Polish & Demo
