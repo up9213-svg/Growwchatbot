@@ -1,0 +1,9 @@
+{
+  "collection": "hdfc_mf_faq",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "dimension": 384,
+  "chunk_count": 46,
+  "corpus_hash": "sha256:e32ca3286df991e4f0798ecc6861e7241b696db6f3fdd9007fd3ce86e34b85de",
+  "built_at": "2026-11-29T12:20:33Z",
+  "source_pages": 5
+}

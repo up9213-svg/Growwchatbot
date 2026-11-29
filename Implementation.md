@@ -314,6 +314,16 @@ pytest tests/test_embedder.py tests/test_indexer.py -q
 
 **Commit:** `feat(embedding): MiniLM embeddings and persistent Chroma index`
 
+### Phase 3 result (completed 29 Nov 2026)
+
+- Model downloaded and cached on CPU; embeddings are normalized 384-d vectors (`normalize_embeddings=True`).
+- Index contains **46 vectors** in collection `hdfc_mf_faq` (cosine space), matching `chunks.jsonl`.
+- `data/processed/index_manifest.json` records model, dimension, chunk count, corpus hash, build time, and source-page count. Re-running `build_index.py` without `--rebuild` upserts the same IDs without duplication.
+- `/api/health` now reports `chunk_count: 46` from the manifest.
+- Smoke query results (cosine similarity): expense ratio Flexi Cap **0.846**, ELSS exit load **0.746**, minimum SIP Large Cap **0.751**, benchmark Mid Cap **0.677**, AMC total AUM **0.918** — all top hits are the expected atomic facts.
+- 38 backend tests pass (`pytest -q`).
+- **Phase 4 note:** the out-of-scope query “capital gains statement” still scores ~0.315 against Investment Objective chunks, above the configured 0.25 threshold. Retrieval must use the deterministic not-found guardrail for unsupported intents rather than relying on similarity alone.
+
 ---
 
 ## 6. Phase 4 — Retrieval (RAG Stage 4)
