@@ -13,6 +13,7 @@ export default {
       },
       boxShadow: {
         soft: "0 1px 2px rgba(14, 42, 34, 0.04), 0 8px 24px rgba(14, 42, 34, 0.05)",
+        card: "0 1px 2px rgba(14, 42, 34, 0.05), 0 8px 24px rgba(14, 42, 34, 0.07)",
       },
       fontFamily: {
         sans: [

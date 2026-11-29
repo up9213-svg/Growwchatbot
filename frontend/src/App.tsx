@@ -40,6 +40,14 @@ export default function App() {
     }
   }, [messages]);
 
+  const reset = useCallback(() => {
+    abortRef.current?.abort();
+    setMessages([]);
+    setInput("");
+    setLoading(false);
+    stickToBottom.current = true;
+  }, []);
+
   const send = useCallback(
     async (text: string) => {
       const value = text.trim();
@@ -114,18 +122,18 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-groww-mist">
-      <Header sourcesUpdated={sourcesUpdated} />
+    <div className="app-shell flex h-[100dvh] flex-col">
+      <Header sourcesUpdated={sourcesUpdated} hasMessages={messages.length > 0} onReset={reset} />
 
       <main
         ref={scrollRef}
         onScroll={handleScroll}
-        className="mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-4 sm:px-6"
+        className="mx-auto min-h-0 w-full max-w-3xl flex-1 overflow-y-auto px-4 sm:px-6"
       >
         {messages.length === 0 ? (
           <EmptyState onPick={(question) => void send(question)} disabled={loading} />
         ) : (
-          <div className="space-y-4 py-6" aria-live="polite">
+          <div className="space-y-4 py-6" aria-live="polite" aria-relevant="additions">
             {messages.map((message) => (
               <MessageBubble key={message.id} message={message} onRetry={retry} />
             ))}
@@ -133,15 +141,15 @@ export default function App() {
         )}
       </main>
 
-      <div className="border-t border-slate-200/70 bg-groww-mist/95 backdrop-blur">
+      <div className="border-t border-slate-200/70 bg-white/75 backdrop-blur-xl">
         <Composer
           value={input}
           onChange={setInput}
           onSend={() => void send(input)}
           disabled={loading}
         />
-        <footer className="px-4 pb-3 text-center text-[11px] text-slate-500">
-          Demo project. Sources: public Groww pages. Not affiliated with Groww or HDFC AMC.
+        <footer className="px-4 pb-3 text-center text-[10px] text-slate-400">
+          Demo project · Five frozen public Groww pages · Not affiliated with Groww or HDFC AMC
         </footer>
       </div>
     </div>
