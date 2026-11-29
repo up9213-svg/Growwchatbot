@@ -189,7 +189,7 @@ pytest tests/test_loader.py -q
 2. Implement `backend/app/rag/chunker.py`:
    - **Atomic fact chunks:** one per key-value pair, text like `"Expense ratio: 0.75%"`. Set `value` when a clean value can be isolated.
    - **Table-row chunks:** header repeated in text, e.g. `"Exit load | 1% if redeemed within 1 year"`.
-   - **Section chunks:** prose split at sentence boundaries, target 250–400 tokens, 15% overlap, hard cap 500.
+   - **Section chunks:** prose split at sentence boundaries, target ≤195 body tokens with 1-sentence overlap, hard cap 220 including prefix (revised from 500 to fit MiniLM's 256-token limit; see result below).
    - Classify `fact_type` with the map in `architecture.md` §6.
    - Drop boilerplate and duplicate chunks (hash-based).
    - Write `data/processed/chunks.jsonl` with the schema in `architecture.md` §6.
@@ -234,6 +234,16 @@ pytest tests/test_chunker.py -q
 - **Statement-download facts:** if absent, mark the cell “not covered” and move on; the not-found path handles it.
 
 **Commit:** `feat(chunking): heading-aware sections, table rows, atomic facts`
+
+### Phase 2 result (completed 29 Nov 2026)
+
+- `46 chunks` written to `data/processed/chunks.jsonl` (AMC 3, Large Cap 11, Flexi Cap 11, ELSS 11, Mid Cap 10).
+- **Token cap revised to 220** (was 500). MiniLM-L6-v2 truncates at 256 tokens; 195-token bodies plus a self-describing `scheme — section:` prefix stay safely inside that limit. No chunk exceeds 220 tokens.
+- Every chunk is self-describing, e.g. `HDFC ELSS Tax Saver Fund Direct Plan Growth — Exit load: Nil`.
+- All fact types from the coverage matrix are present, including ELSS `Lock-in: 3 years` and `Exit load: Nil`.
+- Excluded at chunk time: performance prose/tables, fund-manager cards, historical exit-load rows, the contradictory “About <scheme>” blurb (it reuses the AMC AUM), the contact block, and rows naming other AMCs' funds. Phone numbers and e-mail addresses are redacted.
+- Table-row preservation is implemented, but only two snapshot tables contain the page's own scheme (Large Cap, Flexi Cap); the AMC scheme list and the other "similar funds" tables are out of scope.
+- All 29 backend tests pass (`pytest -q`). Manual review covered all 46 chunks via `scripts/inspect_chunks.py --full`, not just 20.
 
 ---
 

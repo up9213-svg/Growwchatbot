@@ -36,6 +36,22 @@ AMC-level facts available on the overview page:
 
 ---
 
+## Chunking result (Phase 2)
+
+`data/processed/chunks.jsonl` contains **46 chunks**:
+
+| Page | Facts | Sections | Table rows | Total |
+|---|---:|---:|---:|---:|
+| `amc-hdfc` | 2 | 1 | 0 | 3 |
+| `hdfc-large-cap` | 8 | 2 | 1 | 11 |
+| `hdfc-flexi-cap` | 8 | 2 | 1 | 11 |
+| `hdfc-elss` | 9 | 2 | 0 | 11 |
+| `hdfc-mid-cap` | 8 | 2 | 0 | 10 |
+
+Every atomic fact in the matrix above has a chunk. No chunk exceeds 220 tokens (MiniLM limit is 256). Each chunk text starts with the scheme name and section, e.g. `HDFC ELSS Tax Saver Fund Direct Plan Growth — Exit load: Nil`.
+
+Excluded from retrievable chunks: all performance prose/columns, fund-manager biographies, historical exit-load entries, the "About <scheme>" blurb (reuses AMC AUM), the phone/e-mail contact block, and comparison rows naming other AMCs' funds. Phone numbers and e-mails are redacted. Statement-download remains uncovered and will use the not-found template.
+
 ## Parser notes for Phase 2
 
 1. **Exit load: prefer the detailed section over the glossary.** Each scheme page contains a generic definition (“Exit load — a fee payable…”). The actual value appears later under the “Exit Load” section. ELSS is the trap: the glossary appears first, the real value is **Nil**.

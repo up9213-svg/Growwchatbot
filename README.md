@@ -12,8 +12,8 @@ A facts-only FAQ assistant for **HDFC Mutual Fund** schemes, grounded in five pu
 |---|---|---|
 | 0 | Setup & skeleton (API + UI shell) | ✅ Complete |
 | 1 | Loading — snapshot the five pages | ✅ Complete |
-| 2 | Chunking — sections, tables, atomic facts | ⬜ Next |
-| 3 | Embedding — MiniLM + ChromaDB | ⬜ |
+| 2 | Chunking — sections, tables, atomic facts | ✅ Complete |
+| 3 | Embedding — MiniLM + ChromaDB | ⬜ Next |
 | 4 | Retrieval — scheme-aware hybrid search | ⬜ |
 | 5 | Generation & guardrails | ⬜ |
 | 6 | Chat UI | ⬜ |
