@@ -6,8 +6,9 @@ no model download at runtime.
 
 ## What is configured
 
-- `vercel.json` selects the FastAPI preset, builds the Vite frontend, and keeps
-  the Python function under the 500 MB Python bundle limit.
+- `vercel.json` selects the FastAPI preset, builds the Vite frontend, and lets
+  Vercel install/optimize the Python bundle. A custom install command would
+  disable that optimization and exceed the 225 MB function-size limit.
 - `main.py` is the root FastAPI entrypoint Vercel looks for.
 - `requirements.txt` contains runtime-only dependencies. PyTorch, ChromaDB, the
   crawler, and test packages live in `requirements-dev.txt`.
@@ -27,7 +28,7 @@ no model download at runtime.
    | Node.js Version | 20.x |
    | Python Version | 3.12 (from `.python-version`) |
    | Build Command | overridden by `vercel.json` |
-   | Install Command | overridden by `vercel.json` |
+   | Install Command | leave default (Vercel-managed Python install) |
 
 4. Add environment variables in **Project Settings → Environment Variables**:
 
@@ -68,8 +69,8 @@ existed: Vercel had no Python function and no root build output. Fix it by:
   are well under a second; Groq synthesis adds ~0.4–1.8 s when used.
 - The function has `maxDuration: 60`. This is ample for the extractive path and
   normal Groq calls.
-- The bundle is about 190 MB uncompressed: ONNX Runtime ~52 MB, NumPy ~31 MB,
-  tokenizer ~8 MB, model ~90 MB, plus the app and committed data.
+- Keep `installCommand` unset. Vercel must optimize the Python bundle; a plain
+  `pip install` bundle is too large because of ONNX Runtime and the 90 MB model.
 - The filesystem is read-only at request time. No index rebuild happens on
   Vercel — `scripts/build_index.py` is a local maintenance command only.
 - Never add `GROQ_API_KEY` to `vercel.json` or commit `.env`. Use Vercel's

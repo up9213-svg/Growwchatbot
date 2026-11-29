@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "fastapi",
-  "installCommand": "pip install -r requirements.txt",
   "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build",
   "functions": {
     "main.py": {
