@@ -255,6 +255,38 @@ def test_generative_fact_answer(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "NIFTY 500" in body["answer"]
 
 
+def test_llm_kind_alias_and_context_label_are_normalized(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The live model returned kind="answer" and used_chunk_ids=["S1"]."""
+
+    hit = make_hit(
+        chunk_id="hdfc-elss::investment-objective::011",
+        chunk_type="section",
+        fact_type="general",
+        value=None,
+        text=f"{ELSS.scheme_name} — Investment Objective: The scheme seeks long-term capital appreciation.",
+        section="Investment Objective",
+    )
+    use_retriever(monkeypatch, make_result(hit, fact_type=None))
+    use_llm(
+        monkeypatch,
+        payload={
+            "kind": "answer",
+            "answer": "The scheme seeks long-term capital appreciation.",
+            "citation_url": ELSS.url,
+            "citation_title": ELSS.scheme_name,
+            "last_updated": "2026-11-29",
+            "used_chunk_ids": ["S1"],
+        },
+    )
+
+    body = ask("investment objective HDFC ELSS").json()
+    assert_valid_response(body)
+    assert body["kind"] == "fact"
+    assert body["citation"]["url"] == ELSS.url
+
+
 def test_llm_failure_falls_back_to_not_found(monkeypatch: pytest.MonkeyPatch) -> None:
     hit = make_hit(chunk_type="section", value=None)
     use_retriever(monkeypatch, make_result(hit))

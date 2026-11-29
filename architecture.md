@@ -591,8 +591,8 @@ GrowwChatbot/
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GROQ_API_KEY` | — | Server-side key (required) |
-| `GROQ_MODEL` | `qwen/qwen3.8-27b` | LLM model ID |
+| `GROQ_API_KEY` | — | Server-side key; optional (atomic facts need no LLM) |
+| `GROQ_MODEL` | `qwen/qwen3.8-27b` | LLM model ID; verified available on Groq |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence-transformers model |
 | `CHROMA_DIR` | `./data/chroma` | Persistent store |
 | `CHROMA_COLLECTION` | `hdfc_mf_faq` | Collection name |

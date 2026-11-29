@@ -20,6 +20,10 @@ from app.utils.sources import AMC_URL, latest_source_date
 
 JSON_OBJECT = re.compile(r"\{[\s\S]*\}")
 
+# Benign aliases a model may use despite the prompt's exact-kind instruction.
+# Template-owned kinds (refusal/pii/performance/clarify) are never mapped.
+KIND_ALIASES = {"answer": "fact", "factual": "fact"}
+
 
 @dataclass
 class GenerationResult:
@@ -44,6 +48,24 @@ def _parse_json(content: str) -> dict:
     if not isinstance(data, dict):
         raise ValueError("LLM response JSON was not an object")
     return data
+
+
+def _normalize_generated(payload: AnswerPayload, retrieval: RetrievalResult) -> None:
+    """Repair two known model output quirks before validation.
+
+    The prompt uses compact ``[S1]`` labels to save tokens, so a model may return
+    ``S1`` instead of the real chunk ID. It may also call a fact an ``answer``.
+    Both are mapped deterministically; unknown IDs and template-owned kinds are
+    left untouched so validation can still reject them.
+    """
+
+    payload.kind = KIND_ALIASES.get(payload.kind, payload.kind)
+    mapping = citation_map(retrieval)
+    resolved = [
+        mapping[item]["chunk_id"] if item in mapping else item
+        for item in payload.used_chunk_ids
+    ]
+    payload.used_chunk_ids = list(dict.fromkeys(resolved))
 
 
 def _not_found_payload(retrieval: RetrievalResult) -> AnswerPayload:
@@ -131,6 +153,7 @@ def generate(question: str, retrieval: RetrievalResult) -> GenerationResult:
         try:
             data = _call_llm(question, retrieval, all_errors)
             payload = AnswerPayload.from_dict(data)
+            _normalize_generated(payload, retrieval)
             errors = tuple(validate_payload(payload, retrieval))
             if not errors:
                 return GenerationResult(payload, llm_used=True)

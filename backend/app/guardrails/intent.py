@@ -31,7 +31,9 @@ ADVICE_PATTERNS = (
     r"\bbest (?:fund|scheme|option)\b",
     r"\bbetter (?:fund|scheme|option)\b",
     r"\bworth it\b",
-    r"\bportfolio\b",
+    # A scheme objective may legitimately mention "a portfolio". Only a
+    # possessive form signals advice about the reader's own holdings.
+    r"\b(?:your|my|our)\s+portfolio\b",
     r"\ballocate\b|\ballocation\b",
     r"\bsuitable\b|\bsuitability\b",
     r"\bgood\b.{0,40}\bfor me\b",

@@ -204,10 +204,12 @@ All settings live in `.env` (see `.env.example`). Key values:
   Scheme-specific facts without a named scheme return a clarifying question.
 - Performance questions are never answered numerically; the HDFC AMC factsheet
   link is provided instead. That page is outside the retrieval corpus.
-- Groq synthesis is untested here because `GROQ_API_KEY` was not configured
-  during this build. The extractive path and all guardrails are verified offline.
+- Groq synthesis was verified live with `qwen/qwen3.8-27b` on section-level
+  questions (for example, investment objectives). Atomic facts still use the
+  faster extractive path and never call the LLM.
 - The first request in a fresh process loads MiniLM (~90 MB) and can take a few
-  seconds; subsequent warm requests are well under a second.
+  seconds; subsequent warm requests are well under a second. Live Groq calls
+  typically add ~0.4–1.8 s.
 
 ## Docs
 

@@ -163,6 +163,25 @@ def test_validator_rejects_advice_in_fact_answer() -> None:
     )
 
 
+def test_validator_allows_portfolio_in_published_objective() -> None:
+    payload = make_payload(
+        answer=(
+            "The scheme seeks to generate capital appreciation / income from a portfolio, "
+            "predominantly invested in equity & equity related instruments."
+        )
+    )
+    assert "factual answer contains advice language" not in validate_payload(
+        payload, make_result(make_hit())
+    )
+
+
+def test_validator_still_rejects_personal_portfolio_advice() -> None:
+    payload = make_payload(answer="Consider adding this scheme to your portfolio.")
+    assert "factual answer contains advice language" in validate_payload(
+        payload, make_result(make_hit())
+    )
+
+
 def test_validator_rejects_pii_echo() -> None:
     payload = make_payload(answer="Your PAN ABCDE1234F is recorded.")
     assert "answer echoes personal information" in validate_payload(

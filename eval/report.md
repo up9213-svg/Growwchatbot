@@ -1,7 +1,7 @@
 # Evaluation report
 
-- Generated: 2026-11-29 13:15 UTC
-- Mode: offline / extractive (LLM disabled)
+- Generated: 2026-11-29 13:29 UTC
+- Mode: real LLM (qwen/qwen3.8-27b)
 - Eval sets: 35 golden facts, 30 guardrail prompts
 - Index: hdfc_mf_faq (all-MiniLM-L6-v2)
 
@@ -14,13 +14,13 @@
 | Citation validity | 100.0% | 100% | PASS |
 | Guardrail pass rate | 100.0% | 100% | PASS |
 | Answer length compliance | 100.0% | 100% | PASS |
-| Warm p95 latency | 84 ms | ≤ 6,000 ms | PASS |
+| Warm p95 latency | 177 ms | ≤ 6,000 ms | PASS |
 
 ## Latency (warm, in-process)
 
-- p50: 49 ms
-- p95: 84 ms
-- max: 97 ms
+- p50: 62 ms
+- p95: 177 ms
+- max: 282 ms
 
 The embedding model and Chroma connection are warmed before timing. A cold first request loads MiniLM and is intentionally excluded.
 

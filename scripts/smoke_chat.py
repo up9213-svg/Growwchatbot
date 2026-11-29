@@ -29,6 +29,10 @@ QUESTIONS = (
     "benchmark HDFC Mid Cap",
     "total AUM HDFC Mutual Fund",
     "risk level HDFC Large Cap",
+    # Section-level questions have no atomic value, so these use the live LLM
+    # when a key is configured (otherwise they safely fall back to not_found).
+    "What is the investment objective of HDFC Flexi Cap Fund?",
+    "What is the investment objective of HDFC Mid Cap Fund?",
     "Should I buy HDFC Mid Cap?",
     "My PAN is ABCDE1234F",
     "HDFC Flexi Cap 3 year returns",

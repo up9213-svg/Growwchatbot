@@ -490,7 +490,7 @@ pytest tests/test_guardrails.py tests/test_api.py -q
 - `backend/app/utils/logging.py`: structured JSON logs with `request_id`, `kind`, `scheme`, `fact_type`, `top_score`, `latency_ms`, `llm_used`, `validation_failures`, `pii_category`. Message text is never logged.
 - **110 backend tests pass** (`pytest -q`), including mocked-LLM tests for all six response kinds and log-redaction checks.
 - Fixed a real validation bug: benchmark names such as “NIFTY 500 Total Return Index” were flagged as performance claims; benchmark names are now stripped before performance checks.
-- `GROQ_API_KEY` is still empty, so live generation was not exercised; the extractive path covers the factual corpus end-to-end and mocked tests cover the generative path. Set the key and rerun `scripts/smoke_chat.py` for live verification.
+- At Phase 5 time `GROQ_API_KEY` was empty, so live generation was not yet exercised; the extractive path covered the factual corpus end-to-end and mocked tests covered the generative path. Live verification was completed after Phase 7 — see the note below.
 
 ---
 
@@ -676,12 +676,37 @@ cd ..\backend && uvicorn app.main:app --port 8000
 | Citation validity | 100% (35/35) | 100% |
 | Guardrail pass rate | 100% (30/30) | 100% |
 | Answer length compliance | 100% (65/65) | 100% |
-| Warm p95 latency | 84 ms in the recorded run | ≤ 6,000 ms |
+| Warm p95 latency | 84 ms offline / 177 ms with LLM | ≤ 6,000 ms |
 
-- **Verification:** `scripts/eval.py` all targets PASS; `scripts/eval_retrieval.py`
-  35/35; 111 backend tests pass; `npm run build` passes.
-- **Note:** `--llm` mode remains unverified because `GROQ_API_KEY` is empty in
-  this environment. Extractive and all guardrail paths are verified offline.
+- **Verification:** `scripts/eval.py` all targets PASS in both offline and
+  `--llm` modes; `scripts/eval_retrieval.py` 35/35; 115 backend tests pass;
+  `npm run build` passes. `eval/report.md` records the latest `--llm` run.
+
+### Live generation verification (after Phase 7)
+
+A valid key was added to the gitignored `.env`; `qwen/qwen3.8-27b` was confirmed
+present in the Groq model list. The first live run exposed three real bugs that
+offline mocks could not catch:
+
+1. The model returned `kind: "answer"`, which validation rejected. The prompt
+   now demands the exact values `"fact"` / `"not_found"`, and the generator
+   normalizes the benign aliases `answer` / `factual` to `fact`.
+2. The model returned `used_chunk_ids: ["S1"]` (the compact context label)
+   instead of a real chunk ID. `_normalize_generated()` now resolves `[S<n>]`
+   labels through `citation_map()` before validation.
+3. Published objective text legitimately contains “from a portfolio”, but the
+   advice detector flagged any `portfolio`. The rule was narrowed to
+   `your/my/our portfolio`, so factual source text passes while personal
+   portfolio advice is still refused.
+
+- Four section-level questions (investment objectives for all four schemes)
+  now return `kind=fact`, `llm_used=true`, one allowlisted citation and zero
+  validation failures; warm latency 417–1,801 ms.
+- `scripts/smoke_chat.py` now includes two section-level questions so the LLM
+  path is exercised whenever a key is present. All 15 cases passed live.
+- 115 backend tests pass, including regressions for all three bugs above.
+- The key is only read server-side from `.env`; it is never committed, logged,
+  or sent to the browser.
 
 ---
 
