@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # backend/app/config.py -> GrowwChatbot/
@@ -143,6 +143,14 @@ class Settings(BaseSettings):
     # Web
     cors_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
+
+    @field_validator("chroma_dir", mode="before")
+    @classmethod
+    def _resolve_chroma_dir(cls, value: str | Path) -> Path:
+        # `.env` uses a repo-root-relative path; the API and tests start from
+        # different working directories, so anchor it here.
+        path = Path(value)
+        return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
     @property
     def cors_origin_list(self) -> list[str]:

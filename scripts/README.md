@@ -8,4 +8,6 @@ Run from the repo root with `.\\.venv\\Scripts\\python.exe <script>.py`.
 - `inspect_corpus.py`, `inspect_dom.py`, `inspect_text.py` — development helpers for checking source coverage and DOM structure.
 - `build_index.py` — Phase 3: embed chunks into ChromaDB, write `index_manifest.json`, run a smoke query (`--rebuild`, `--smoke-query`, `--no-smoke`).
 - `smoke_index.py` — Phase 3: run representative queries against the built index.
-- `query.py`, `eval.py` — Phases 4+.
+- `query.py` — Phase 4: debug retrieval for one question (`--top-k`, `--context`).
+- `eval_retrieval.py` — Phase 4: measure hit@3 on `eval/golden_qa.jsonl`.
+- `eval.py` — Phase 7.

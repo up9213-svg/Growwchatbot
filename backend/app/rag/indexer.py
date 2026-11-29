@@ -151,7 +151,12 @@ class Indexer:
         collection = self.get_collection()
         return collection.count() if collection is not None else 0
 
-    def query(self, text: str, top_k: int = 6) -> list[dict[str, Any]]:
+    def query(
+        self,
+        text: str,
+        top_k: int = 6,
+        where: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
         collection = self.get_collection()
         if collection is None:
             return []
@@ -160,6 +165,7 @@ class Indexer:
         result = collection.query(
             query_embeddings=[vector],
             n_results=min(top_k, max(collection.count(), 1)),
+            where=where,
             include=["documents", "metadatas", "distances"],
         )
 

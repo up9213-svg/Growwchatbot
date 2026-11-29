@@ -1,0 +1,20 @@
+{"question": "What is the expense ratio of HDFC Flexi Cap Fund?", "scheme_id": "hdfc-flexi-cap", "fact_type": "expense_ratio", "expected_text": "0.74%"}
+{"question": "expense ratio HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "expense_ratio", "expected_text": "0.99%"}
+{"question": "expense ratio HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "expense_ratio", "expected_text": "0.73%"}
+{"question": "expense ratio HDFC ELSS Tax Saver", "scheme_id": "hdfc-elss", "fact_type": "expense_ratio", "expected_text": "1.18%"}
+{"question": "What is the exit load on HDFC Large Cap Fund?", "scheme_id": "hdfc-large-cap", "fact_type": "exit_load", "expected_text": "1% if redeemed within 1 year"}
+{"question": "exit load HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "exit_load", "expected_text": "Nil"}
+{"question": "minimum SIP HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "min_sip", "expected_text": "₹500"}
+{"question": "minimum SIP HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "min_sip", "expected_text": "₹100"}
+{"question": "minimum lumpsum HDFC Flexi Cap", "scheme_id": "hdfc-flexi-cap", "fact_type": "min_lumpsum", "expected_text": "Minimum lumpsum"}
+{"question": "ELSS lock-in", "scheme_id": "hdfc-elss", "fact_type": "lock_in", "expected_text": "3 years"}
+{"question": "risk level HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "riskometer", "expected_text": "Very High"}
+{"question": "riskometer HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "riskometer", "expected_text": "Very High"}
+{"question": "benchmark HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "benchmark", "expected_text": "NIFTY Midcap 150 Total Return Index"}
+{"question": "benchmark HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "benchmark", "expected_text": "NIFTY 500 Total Return Index"}
+{"question": "fund size HDFC Flexi Cap", "scheme_id": "hdfc-flexi-cap", "fact_type": "scheme_basics", "expected_text": "1,10,441.27 Cr"}
+{"question": "AUM of HDFC Large Cap", "scheme_id": "hdfc-large-cap", "fact_type": "scheme_basics", "expected_text": "37,466.30 Cr"}
+{"question": "total AUM HDFC Mutual Fund", "scheme_id": "amc-hdfc", "fact_type": "general", "expected_text": "9,33,671.14 Cr"}
+{"question": "incorporation date HDFC Mutual Fund", "scheme_id": "amc-hdfc", "fact_type": "general", "expected_text": "10 Dec 1999"}
+{"question": "category of HDFC Mid Cap", "scheme_id": "hdfc-mid-cap", "fact_type": "scheme_basics", "expected_text": "Mid Cap"}
+{"question": "which category is HDFC ELSS", "scheme_id": "hdfc-elss", "fact_type": "scheme_basics", "expected_text": "ELSS"}

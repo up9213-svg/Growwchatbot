@@ -390,6 +390,15 @@ pytest tests/test_retriever.py -q
 
 **Commit:** `feat(retrieval): scheme-aware hybrid retrieval and context builder`
 
+### Phase 4 result (completed 29 Nov 2026)
+
+- `backend/app/rag/retriever.py`: query normalization, alias-based scheme detection (including `"ambiguous"`), fact-type rules, scheme filter via Chroma `where`, rerank `0.75*cosine + 0.25*token-overlap + 0.10` exact fact-type boost, dedupe, threshold, and explicit not-found reasons (`ambiguous`, `out_of_scope`, `clarify`, `performance`, `statement_download`, `below_threshold`).
+- `backend/app/rag/context.py`: `[S1] scheme | section | source | updated` blocks with exactly one allowlisted URL each, plus a citation map for the generation layer.
+- `scripts/query.py` and `scripts/eval_retrieval.py`; 20 retrieval questions in `eval/golden_qa.jsonl`.
+- **hit@3 = 20/20 (100%)**. All 63 backend tests pass.
+- Fixed a path bug found during testing: `CHROMA_DIR=./data/chroma` in `.env` was resolved against the caller's working directory. `Settings` now anchors relative paths to the repo root, so the API (started from `backend/`) and scripts (started from the repo root) share one index.
+- Retrieval now short-circuits unsupported intents with a reason string; Phase 5 maps those to the appropriate template instead of relying on similarity alone.
+
 ---
 
 ## 7. Phase 5 — Generation & Guardrails

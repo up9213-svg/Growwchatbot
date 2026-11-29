@@ -20,6 +20,7 @@ frontend/.vite/
 # Raw snapshots and processed JSONL are versioned for a reproducible demo.
 # The vector store is rebuilt from chunks and is not committed.
 data/chroma/
+backend/data/
 
 # Logs / OS
 *.log
