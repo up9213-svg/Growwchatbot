@@ -16,12 +16,10 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Data artifacts (raw snapshots and vector store are reproducible)
-data/raw/*.html
-data/raw/*.meta.json
+# Data artifacts
+# Raw snapshots and processed JSONL are versioned for a reproducible demo.
+# The vector store is rebuilt from chunks and is not committed.
 data/chroma/
-data/processed/*.jsonl
-data/processed/index_manifest.json
 
 # Logs / OS
 *.log

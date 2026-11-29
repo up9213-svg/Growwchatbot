@@ -1,0 +1,16 @@
+{
+  "page_id": "hdfc-large-cap",
+  "scheme_id": "hdfc-large-cap",
+  "scheme_name": "HDFC Large Cap Fund Direct Growth",
+  "amc": "HDFC Mutual Fund",
+  "page_type": "scheme",
+  "category": "Large Cap",
+  "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "title": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio",
+  "fetched_at": "2026-11-29T06:01:48Z",
+  "http_status": 200,
+  "content_hash": "sha256:374c5e7c778e96970fe44425a5dc1008e252fb82762033d5bdf590e2c1d034b0",
+  "raw_path": "data/raw/hdfc-large-cap.html",
+  "final_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "byte_size": 462940
+}
