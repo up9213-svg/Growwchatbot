@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+.env.local
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Data artifacts (raw snapshots and vector store are reproducible)
+data/raw/*.html
+data/raw/*.meta.json
+data/chroma/
+data/processed/*.jsonl
+data/processed/index_manifest.json
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
