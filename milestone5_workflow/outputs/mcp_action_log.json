@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "at": "2026-12-31T03:24:59.573Z",
+  "actions": [
+    {
+      "type": "append_to_notes_doc",
+      "target": "outputs/notes_doc.md",
+      "status": "success"
+    },
+    {
+      "type": "create_email_draft",
+      "target": "outputs/email_draft_created.txt",
+      "status": "success",
+      "note": "Draft created locally; not sent."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "identified_fee_issue": "Users confuse exit load with expense ratio and do not expect an exit-load deduction when redeeming mutual fund units early. Reviews show surprise at lower payout, unclear pre-redemption disclosure, and misunderstanding that direct plans mean no redemption charges.",
+  "fee_name": "Exit Load (Mutual Fund Redemption Charge)",
+  "last_checked": "2026-06-29",
+  "explanation_bullets": [
+    "Exit load is a fee some mutual funds charge when you redeem (sell) units before a scheme-defined period; it is not charged by every scheme in every case.",
+    "It is different from expense ratio: expense ratio is an annual fund cost reflected in NAV, while exit load is a redemption-time charge if the scheme’s exit condition applies.",
+    "The amount and holding period depend on the specific scheme; always check the scheme’s exit-load terms before placing a redeem request.",
+    "For example, many equity schemes charge an exit load for redemptions within a stated period (such as 1% within 1 year), but the exact rule varies by scheme.",
+    "A “direct” plan means no distributor commission; it does not automatically mean zero exit load.",
+    "Before redeeming, review the scheme page/factsheet for exit load and confirm the estimated payout shown in-app."
+  ],
+  "source_links": [
+    "https://www.amfiindia.com/investor-corner/knowledge-center/exit-load.html",
+    "https://groww.in/blog/what-is-exit-load-in-mutual-funds"
+  ],
+  "support_snippet": "Exit load is a scheme-specific fee that may apply when you redeem units before the scheme’s stated period. It is separate from expense ratio (an annual fund cost). Please check the scheme’s exit-load terms on the scheme page before confirming redemption. Last checked: 2026-06-29."
+}

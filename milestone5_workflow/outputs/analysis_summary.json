@@ -1,0 +1,47 @@
+{
+  "reviews_analyzed": 40,
+  "window": "2026-04-06 to 2026-06-29",
+  "top_themes": [
+    {
+      "theme": "Fee/charge confusion (exit load)",
+      "mentions": 19
+    },
+    {
+      "theme": "Payments and refund reliability",
+      "mentions": 10
+    },
+    {
+      "theme": "Support responsiveness",
+      "mentions": 7
+    },
+    {
+      "theme": "Statements and tax report discoverability",
+      "mentions": 7
+    },
+    {
+      "theme": "App performance and stability",
+      "mentions": 4
+    }
+  ],
+  "top_3_quotes": [
+    {
+      "review_id": "R001",
+      "date": "2026-04-06",
+      "rating": "2",
+      "quote": "I redeemed my mutual fund within a few months and got less money than expected. Nobody clearly told me exit load would be charged."
+    },
+    {
+      "review_id": "R002",
+      "date": "2026-04-08",
+      "rating": "1",
+      "quote": "The app shows returns but when I sold units there was an exit load. This fee should be explained before placing redeem request."
+    },
+    {
+      "review_id": "R003",
+      "date": "2026-04-10",
+      "rating": "2",
+      "quote": "I was charged exit load on redemption. I thought direct mutual funds had no charges at all. Please make this clearer."
+    }
+  ],
+  "identified_fee_issue": "Users confuse exit load with expense ratio and do not expect an exit-load deduction when redeeming mutual fund units early. Reviews show surprise at lower payout, unclear pre-redemption disclosure, and misunderstanding that direct plans mean no redemption charges."
+}
